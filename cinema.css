@@ -1,0 +1,542 @@
+/* Shared by the game and studio. Keep the two static deployments independent. */
+:root {
+    --space:#070b17;
+    --ice:#8be6ff;
+    --slate:#b7c8de;
+    --snow:#f3f8ff;
+    --hairline:#b8dfff30;
+    --cinematic:'Oswald','Arial Narrow',sans-serif;
+    --mono:'JetBrains Mono',monospace;
+    --curve:cubic-bezier(.18,.72,.26,1);
+    --mast:72px;
+}
+html { scroll-padding-top:calc(var(--mast) + 10px); }
+.frame { width:min(1240px,90%); margin-inline:auto; }
+.mast, .premiere, .prologue, .theater, .update { color:var(--snow); font:400 1rem/1.6 'Roboto',Arial,sans-serif; }
+:is(.mast,.premiere,.prologue,.theater,.update) [hidden] { display:none; }
+:is(.mast,.premiere,.prologue,.theater,.update) a { color:inherit; text-decoration:none; }
+:is(.mast,.premiere,.prologue,.theater,.update) button {
+    background:none;
+    color:inherit;
+    border:none;
+    padding:0;
+    font:inherit;
+    cursor:pointer;
+}
+:is(.mast,.premiere,.prologue,.theater,.update) :focus-visible { outline:2px solid var(--ice); outline-offset:3px; }
+:is(.mast,.premiere,.prologue,.update) img { display:block; height:auto; }
+.mast {
+    position:sticky;
+    z-index:20;
+    top:0;
+    background:#060b16;
+    border-bottom:1px solid var(--hairline);
+}
+.mast-inner { display:flex; align-items:center; min-height:var(--mast); gap:clamp(16px,3vw,48px); }
+.mast .brand {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    min-height:44px;
+    margin-right:auto;
+    color:var(--ice);
+    text-transform:uppercase;
+    font:600 12px var(--mono);
+    letter-spacing:.14em;
+}
+.brand img { width:clamp(142px,15vw,198px); }
+.mast nav { display:flex; align-items:center; gap:clamp(18px,2.1vw,38px); }
+.mast nav a,.mast .quick-play {
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-height:44px;
+    color:#cbd7e8;
+    font:500 .92rem/1.2 var(--cinematic);
+    letter-spacing:.075em;
+    text-transform:uppercase;
+}
+.mast nav a::after {
+    content:'';
+    position:absolute;
+    inset:auto 0 2px;
+    height:2px;
+    background:var(--ice);
+    transform:scaleX(0);
+    transform-origin:left;
+    transition:transform .28s var(--curve);
+}
+.mast nav a:is(:hover,:focus-visible,[aria-current]) { color:white; }
+.mast nav a:is(:hover,:focus-visible,[aria-current])::after { transform:none; }
+.mast .quick-play {
+    background:var(--ice);
+    color:#04111d;
+    font-weight:600;
+    white-space:nowrap;
+    padding:0 24px;
+    border-radius:5px;
+    transition:background .25s;
+}
+.mast .quick-play:hover { background:white; }
+.mast .nav-switch { display:none; }
+
+/* Wide single-frame artwork keeps the release CTA visible before video loads. */
+.premiere {
+    --light:#ffd0a2;
+    --rim:#ee8146;
+    position:relative;
+    isolation:isolate;
+    overflow:hidden;
+    background:var(--space);
+    border-bottom:1px solid var(--hairline);
+}
+.formation { --light:#a0ecff; --rim:#4887f9; }
+.panorama {
+    position:absolute;
+    z-index:-1;
+    inset:0 0 0 21%;
+    overflow:hidden;
+}
+.panorama img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    object-position:50% 50%;
+}
+.panorama::after {
+    content:'';
+    position:absolute;
+    inset:0;
+    background:linear-gradient(90deg,var(--space),#070b17ef 9%,#070b1755 41%,transparent 68%),
+        linear-gradient(0deg,var(--space),#070b1799 16%,transparent 43%,transparent 92%,#070b1730);
+}
+.formation .panorama img { object-position:28% center; }
+.premiere-inner {
+    display:grid;
+    grid-template-columns:48% 1fr;
+    position:relative;
+    align-items:center;
+    min-height:clamp(545px,49vw,760px);
+    padding-block:clamp(66px,6.3vw,114px);
+}
+.pitch { max-width:564px; }
+.frame .kicker {
+    display:flex;
+    width:fit-content;
+    align-items:center;
+    gap:.95em;
+    margin:0;
+    color:var(--ice);
+    font:600 .75rem/1.4 var(--mono);
+    text-transform:uppercase;
+    letter-spacing:.12em;
+}
+.kicker b { width:30px; height:1px; background:currentColor; opacity:.72; }
+.pitch .kicker { min-height:44px; margin-top:-12px; color:var(--light); }
+.pitch .kicker span { font-size:1.15rem; transition:transform .25s; }
+.pitch .kicker:hover span { transform:translateY(3px); }
+.pitch h1 {
+    color:var(--snow);
+    font:700 clamp(56px,7vw,107px)/1.01 var(--cinematic);
+    text-transform:uppercase;
+    margin:15px 0 24px;
+    letter-spacing:-.032em;
+    text-wrap:balance;
+}
+.pitch h1 em { font-style:normal; color:var(--light); }
+.formation .pitch h1 { font-size:clamp(66px,8.6vw,128px); }
+.formation h1 em { display:block; }
+.pitch p {
+    margin:0;
+    font-size:clamp(1rem,1.33vw,1.18rem);
+    line-height:1.62;
+    color:#d5e0ee;
+    max-width:39ch;
+    text-wrap:pretty;
+    text-shadow:0 1px 5px #030816;
+}
+.stores { display:flex; gap:12px; margin-top:32px; scroll-margin-top:min(40vh,24rem); }
+.stores a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border-radius:6px;
+    border:1px solid #d5f1ff75;
+    min-height:54px;
+    width:164px;
+    font:600 1rem 'Roboto',Arial,sans-serif;
+    white-space:nowrap;
+    background:#0b1120cc;
+    transition:transform .25s var(--curve),border-color .25s;
+}
+.stores a:first-child { color:#091320; background:var(--snow); }
+.stores a:hover { transform:translateY(-3px); border-color:var(--ice); }
+.stores:target a { box-shadow:0 0 0 2px var(--space),0 0 0 3px var(--ice); }
+.premiere .trailer-link {
+    position:absolute;
+    right:2%;
+    bottom:8%;
+    display:flex;
+    align-items:center;
+    gap:17px;
+    padding:8px;
+    text-transform:uppercase;
+    font:600 1.33rem/1.25 var(--cinematic);
+    letter-spacing:.05em;
+    color:white;
+    text-shadow:0 1px 8px #000;
+}
+.trailer-link small {
+    display:flex;
+    gap:10px;
+    margin-top:5px;
+    color:#fff;
+    font:500 .7rem/1.5 var(--mono);
+    letter-spacing:.09em;
+}
+.trailer-link time { color:var(--light); }
+.play-disc {
+    display:grid;
+    place-items:center;
+    width:63px;
+    aspect-ratio:1;
+    border-radius:50%;
+    border:1px solid #fffc;
+    box-shadow:0 0 0 6px #ffffff18,0 6px 25px #04091177;
+    background:#0b0e1e9e;
+    color:white;
+    transition:transform .28s var(--curve),background .25s,color .25s;
+}
+.play-disc::before,.flight-gallery span::before {
+    content:'';
+    width:28%;
+    height:32%;
+    background:currentColor;
+    clip-path:polygon(0 0,100% 50%,0 100%);
+    margin-left:6%;
+}
+:is(.trailer-link,.story-screen):is(:hover,:focus-visible) .play-disc { transform:scale(1.07); background:white; color:#081123; }
+
+/* The game page also offers the four previews before the full gameplay reel. */
+.update { background:linear-gradient(125deg,#0e172a,#090e1b 80%); }
+.flight,.story-frame {
+    display:grid;
+    grid-template-columns:minmax(0, .92fr) minmax(0, 1.08fr);
+    gap:6%;
+    align-items:center;
+    padding-block:clamp(60px,6vw,104px);
+}
+.flight h2,.story-heading h2 {
+    margin:16px 0 24px;
+    text-transform:uppercase;
+    color:var(--snow);
+    font:600 clamp(2.2rem,4vw,3.8rem)/1.08 var(--cinematic);
+    letter-spacing:-.015em;
+    text-wrap:balance;
+}
+.flight p:not(.kicker),.passages p {
+    color:#c0d0e3;
+    font-size:clamp(1rem,1.22vw,1.1rem);
+    line-height:1.65;
+    margin:0 0 1em;
+    text-wrap:pretty;
+}
+.flight-actions,.story-forward { display:flex; gap:28px; flex-wrap:wrap; }
+.flight-actions a,.story-forward a,.story-forward button {
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    font:500 1rem var(--cinematic);
+    letter-spacing:.045em;
+    text-transform:uppercase;
+    color:var(--ice);
+}
+.flight-actions a:last-child { color:#d1dce9; }
+.flight-actions a:hover,.story-forward :is(a,button):hover { color:white; }
+.flight-gallery { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.flight-gallery a { position:relative; border-radius:8px; overflow:hidden; background:#0d1626; }
+.flight-gallery img { width:100%; aspect-ratio:1.62; object-fit:cover; transition:transform .42s var(--curve); }
+.flight-gallery span {
+    display:flex;
+    align-items:center;
+    position:absolute;
+    inset:auto 0 0;
+    gap:.6em;
+    padding:40px 14px 14px;
+    background:linear-gradient(transparent,#030b19ee);
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    font:500 1rem var(--cinematic);
+}
+.flight-gallery span::before { width:12px; height:14px; margin:0; color:var(--ice); }
+.flight-gallery a:hover img { transform:scale(1.05); }
+.flight-numbers { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid var(--hairline); }
+.flight-numbers a {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:14px;
+    padding:24px 0;
+    color:var(--slate);
+    font:500 .76rem var(--mono);
+    text-transform:uppercase;
+    letter-spacing:.07em;
+}
+.flight-numbers strong { color:var(--snow); font:600 2.2rem var(--cinematic); }
+.flight-numbers a:hover strong { color:var(--ice); }
+
+/* Chapter changes happen on request. Reserve the longest passage so the links stay put. */
+.prologue {
+    background:radial-gradient(ellipse at 18% 63%,#152e4e88,transparent 58%),var(--space);
+    border-block:1px solid var(--hairline);
+}
+.story-frame { grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr); row-gap:0; }
+.story-heading { grid-column:2; align-self:end; }
+.story-screen {
+    grid-area:1/1/3/2;
+    width:100%;
+    display:grid;
+    grid-template-columns:100%;
+    border:1px solid #b2dfff44;
+    overflow:hidden;
+    border-radius:10px;
+    box-shadow:0 24px 50px #01061366;
+    background:#08101f;
+}
+.story-screen img { width:100%; aspect-ratio:1200/502; object-fit:cover; }
+.story-screen .film-strip {
+    display:flex;
+    align-items:center;
+    gap:16px;
+    padding:18px 22px;
+    font:500 1.15rem var(--cinematic);
+    letter-spacing:.045em;
+    text-transform:uppercase;
+    background:linear-gradient(110deg,#162d48,#0a1422);
+}
+.film-strip .play-disc { width:36px; box-shadow:none; background:var(--ice); border:0; color:var(--space); }
+.film-strip time { margin-left:auto; color:var(--slate); font:500 .83rem var(--mono); }
+.chapters { grid-column:2; align-self:start; }
+.chapters-nav {
+    display:flex;
+    gap:clamp(16px,2.5vw,36px);
+    border-bottom:1px solid var(--hairline);
+    margin-bottom:22px;
+}
+.chapters-nav button {
+    min-height:46px;
+    font:500 1rem/1.25 var(--cinematic);
+    color:var(--slate);
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    border-bottom:2px solid transparent;
+}
+.chapters-nav button:is(:hover,[aria-selected=true]) { color:var(--ice); }
+.chapters-nav button[aria-selected=true] { border-color:currentColor; }
+.chapters-nav:not([hidden]) + .passages { display:grid; }
+.signal { display:flex; gap:5px; }
+.signal i { width:4px; height:4px; background:var(--ice); opacity:.65; border-radius:50%; }
+.passages [role=tabpanel] { grid-area:1/1; }
+.passages [aria-hidden=true] { visibility:hidden; pointer-events:none; }
+.passages blockquote {
+    margin:1.1rem 0;
+    color:#ffd2a3;
+    font:italic clamp(1.1rem,1.5vw,1.4rem)/1.42 Georgia,serif;
+    border-left:2px solid;
+    padding-left:16px;
+}
+.story-forward :is(button,a) span,.flight-actions a span { transition:transform .2s; }
+.story-forward :is(button,a):hover span,.flight-actions a:hover span { transform:translateX(4px); }
+
+/* Native controls and captions stay inside the frame in either orientation. */
+html:has(#film-player[open]) { overflow:hidden; }
+#film-player {
+    --room:calc(100vh - 8.5rem);
+    --ratio:16 / 9;
+    width:min(95vw,90rem,var(--room) * var(--ratio));
+    min-width:min(95vw,20rem);
+    max-width:96vw;
+    max-height:98vh;
+    padding:0;
+    background:#091222;
+    border:1px solid #cceeff40;
+    color:var(--snow);
+    border-radius:12px;
+}
+@supports (height:100dvh) {
+    #film-player { --room:calc(100dvh - 8.5rem); max-height:98dvh; }
+}
+#film-player::backdrop { background:#02050df2; }
+.film-tools,.encore { display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 12px; }
+.film-tools h2 { font:500 1.14rem/1.2 var(--cinematic); margin:0 auto 0 0; color:white; letter-spacing:.03em; text-transform:uppercase; }
+.film-tools form { margin:0; }
+.theater button { min-width:44px; min-height:44px; color:var(--ice); font-size:.91rem; font-weight:500; }
+.film-tools form button { display:block; font-size:26px; border-radius:50%; color:var(--snow); background:#e9ffff0e; }
+.theater button:hover { color:white; background:#e9ffff1c; }
+.theater video { width:100%; display:block; background:black; aspect-ratio:var(--ratio); max-height:var(--room); object-fit:contain; }
+.theater .film-error { margin:14px; font-size:1rem; }
+.film-error a { color:var(--ice); text-decoration:underline; }
+.encore button { padding:0 10px; }
+.encore .up-next { background:var(--ice); color:#071321; border-radius:4px; }
+.encore .up-next:hover { background:white; }
+@media (max-width:950px) {
+    .mast-inner { gap:16px; }
+    .formation .panorama img { object-position:39% center; }
+    .mast nav { gap:16px; }
+    .mast nav a { font-size:.85rem; }
+    .mast .quick-play { padding-inline:16px; }
+    .frame { width:92%; }
+    .flight,.story-frame { column-gap:4%; }
+    .flight-numbers a { font-size:.7rem; gap:9px; }
+}
+@media (max-width:820px) {
+    :root { --mast:62px; }
+    .frame { width:calc(100% - 40px); }
+    .mast-inner { flex-wrap:wrap; gap:0 12px; }
+    .mast-inner:has(.nav-switch:not([hidden])) { flex-wrap:nowrap; }
+    .brand img { width:clamp(112px,32vw,148px); }
+    .mast .brand { gap:6px; font-size:.6rem; }
+    .mast .nav-switch:not([hidden]) { width:44px; height:44px; display:grid; align-content:center; justify-items:center; gap:6px; order:3; margin-right:-9px; }
+    .nav-switch span { width:21px; height:2px; background:white; transition:transform .23s; }
+    .nav-switch[aria-expanded=true] span:first-child { transform:translateY(4px) rotate(45deg); }
+    .nav-switch[aria-expanded=true] span:last-child { transform:translateY(-4px) rotate(-45deg); }
+    .mast .quick-play { order:2; padding-inline:14px; min-height:42px; font-size:.84rem; }
+    .mast nav { order:4; flex:1 0 100%; justify-content:space-around; flex-wrap:wrap; gap:4px 14px; }
+    .nav-switch:not([hidden]) + nav {
+        position:absolute;
+        inset:100% 0 auto;
+        padding:14px 20px 20px;
+        border-block:1px solid var(--hairline);
+        background:#091121;
+        max-height:calc(100vh - var(--mast));
+        max-height:calc(100dvh - var(--mast));
+        overflow:auto;
+        display:grid;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+    }
+    .mast .nav-switch[aria-expanded=false]:not([hidden]) + nav { display:none; }
+    .mast nav a { font-size:1rem; }
+    .flight,.story-frame { grid-template-columns:minmax(0,1fr); gap:24px; padding-block:46px; }
+    .story-frame { gap:0; }
+    .story-heading,.story-screen,.chapters { grid-area:auto; }
+    .story-heading h2 { margin:12px 0 20px; }
+    .chapters-nav { margin:12px 0 16px; justify-content:space-between; }
+    .story-screen .film-strip { padding:12px 15px; font-size:1rem; }
+    .flight-gallery img { aspect-ratio:1.9; }
+    .flight-numbers { grid-template-columns:1fr 1fr; gap:0 12px; padding-block:12px; }
+    .flight-numbers a { padding:9px 0; justify-content:start; }
+    .flight-numbers strong { min-width:34px; font-size:1.8rem; }
+    .flight-numbers a:nth-child(3) { grid-row:2; grid-column:2; }
+    .pitch h1 { font-size:54px; }
+}
+@media (max-width:760px) {
+    .premiere-inner { display:flex; flex-direction:column; align-items:start; padding:0 0 38px; min-height:0; }
+    .panorama { inset:0 0 auto; height:clamp(235px,71vw,390px); }
+    .panorama::after { background:linear-gradient(0deg,var(--space) 1%,#070b1799 21%,transparent 56%); }
+    .formation .panorama img { object-position:38% center; }
+    .premiere .trailer-link {
+        order:-1;
+        position:relative;
+        right:auto;
+        bottom:auto;
+        align-self:flex-start;
+        margin:clamp(151px,calc(71vw - 84px),306px) 0 12px -4px;
+        padding:6px;
+        gap:14px;
+        font-size:1.08rem;
+    }
+    .play-disc { width:46px; box-shadow:0 0 0 4px #ffffff20; }
+    .trailer-link small { margin-top:3px; font-size:.63rem; }
+    .pitch { width:100%; }
+    .frame .kicker { font-size:.66rem; gap:.77em; letter-spacing:.08em; }
+    .pitch .kicker { margin:0; }
+    .pitch h1,.formation .pitch h1 { font-size:clamp(44px,11vw,63px); margin:4px 0 16px; }
+    .formation .pitch h1 em { display:inline; }
+    .pitch p { max-width:50ch; }
+    .stores { margin-top:24px; gap:9px; }
+    .stores a { font-size:.93rem; min-height:50px; gap:7px; }
+    .flight-gallery span { font-size:.85rem; padding:28px 10px 9px; }
+    .flight-gallery { gap:8px; }
+    .flight-gallery img { aspect-ratio:1.52; }
+    .flight-actions { gap:20px; }
+}
+@media (max-width:400px) {
+    .frame { width:calc(100% - 32px); }
+    .mast-inner { column-gap:7px; }
+    .mast .quick-play { padding-inline:10px; font-size:.78rem; }
+    .mast .brand { font-size:.54rem; }
+    .brand img { width:clamp(94px,30vw,120px); }
+    .stores a { font-size:.86rem; }
+    .stores svg { width:20px; }
+    .flight-actions a { font-size:.9rem; }
+    .flight-numbers a { font-size:.64rem; }
+    .pitch h1 { font-size:clamp(40px,12.5vw,50px); }
+}
+@media (max-width:350px) {
+    .brand span { display:none; }
+    .mast .brand img { width:108px; }
+}
+@media (max-height:500px) and (min-width:500px) and (orientation:landscape) {
+    :root { --mast:52px; }
+    .premiere-inner { display:grid; grid-template-columns:60% 1fr; padding:26px 0; min-height:300px; }
+    .panorama { inset:0 0 0 25%; height:auto; }
+    .panorama::after { background:linear-gradient(90deg,var(--space) 0%,#070b17c9 20%,transparent 75%),linear-gradient(0deg,var(--space),transparent 40%); }
+    .pitch h1,.formation .pitch h1 { font-size:44px; margin:4px 0 14px; }
+    .formation .pitch h1 em { display:inline; }
+    .pitch p { font-size:.94rem; line-height:1.45; }
+    .stores { margin-top:18px; }
+    .stores a { min-height:46px; }
+    .premiere .trailer-link { order:0; position:static; align-self:end; justify-self:end; margin:0; font-size:1rem; gap:12px; }
+    .play-disc { width:40px; }
+    .film-tools,.encore { padding-block:1px; }
+    #film-player { --room:calc(100vh - 6.6rem); }
+}
+@media (prefers-reduced-motion:no-preference) {
+    @keyframes approach { from { transform:scale(1.065); } }
+    @keyframes arrive { from { opacity:0; transform:translateY(12px); } }
+    @keyframes beam { 0% { opacity:0; } 22% { opacity:.9; } 100% { transform:translate(28vw,11vw) rotate(21deg); opacity:0; } }
+    @keyframes pulse { from { box-shadow:0 0 0 1px #fff9; } to { box-shadow:0 0 0 18px #fff0; } }
+    @keyframes lift { from { opacity:.64; transform:translateY(14px); } }
+    @keyframes tap { 0%,100% { opacity:.45; } 32% { opacity:1; box-shadow:0 0 9px var(--ice); } }
+    :is(.arenas,.flight-gallery,.channels).entered > *,
+    :is(.campaign-visual,.ship-panel,.story-frame).entered { animation:lift .6s var(--curve) backwards; }
+    :is(.arenas,.flight-gallery,.channels).entered > :nth-child(2) { animation-delay:.06s; }
+    :is(.arenas,.flight-gallery,.channels).entered > :nth-child(3) { animation-delay:.12s; }
+    :is(.arenas,.flight-gallery,.channels).entered > :nth-child(4) { animation-delay:.18s; }
+    .entered .signal i { animation:tap .43s .3s 3; }
+    .entered .signal i:nth-child(2) { animation-delay:2s; }
+    .entered .signal i:nth-child(3) { animation-delay:3.7s; }
+    .panorama img { animation:approach 4.8s var(--curve); }
+    .panorama span {
+        position:absolute;
+        top:22%;
+        left:54%;
+        width:9%;
+        height:1px;
+        background:linear-gradient(90deg,transparent 0%,var(--light));
+        box-shadow:0 0 9px var(--rim);
+        transform:rotate(21deg);
+        opacity:0;
+        animation:beam 1.35s .35s ease-out;
+    }
+    .panorama span:nth-child(3) { top:73%; left:31%; width:5%; animation-delay:1.4s; }
+    .panorama span:nth-child(4) { top:8%; left:71%; width:4%; animation-delay:2.1s; }
+    .pitch h1,.pitch p,.stores,.trailer-link { animation:arrive .65s var(--curve) backwards; }
+    .pitch p { animation-delay:.08s; }
+    .stores { animation-delay:.14s; }
+    .trailer-link { animation-delay:.21s; }
+    .trailer-link .play-disc { animation:pulse 1.4s .75s 2; }
+    .nav-switch[aria-expanded=true] + nav,.theater { animation:arrive .26s var(--curve); }
+    .story-screen img:not([hidden]),.passages [aria-hidden=false] { animation:arrive .45s var(--curve); }
+}
+@media (prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    :is(.mast,.premiere,.update,.prologue) *,
+    :is(.mast,.premiere,.update,.prologue) *::after { transition:none!important; }
+    .stores a:hover,.flight-gallery a:hover img,.play-disc,
+    .pitch .kicker:hover span,.story-forward :is(button,a):hover span,
+    .flight-actions a:hover span { transform:none!important; }
+}
